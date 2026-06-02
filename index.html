@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOTEM GAMES SP Z O O | Next-Gen Amusement & Recreation</title>
+    <meta name="description" content="Immersive amusement centers, arcade recreation, and interactive entertainment based in Poznań, Poland.">
+    <style>
+        /* DESIGN SYSTEM: NEON CYBERPUNK / ARCADE TERMINAL */
+        :root {
+            --bg-base: #0B0A10;        /* Deep Void Black */
+            --bg-panel: #14121F;       /* Terminal Dark Gray */
+            --neon-pink: #FF2A6D;      /* Cyber Pink */
+            --neon-cyan: #05D9E8;      /* Digital Cyan */
+            --neon-blue: #01FFE5;      /* Electric Blue */
+            --text-main: #E0E6ED;
+            --text-dim: #8B94A7;
+            
+            --font-display: 'Courier New', Courier, monospace; /* Terminal vibe */
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* CRT Scanline Background Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* 1. NEON NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(11, 10, 16, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(5, 217, 232, 0.2);
+            box-shadow: 0 0 20px rgba(5, 217, 232, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #FFF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .logo-symbol {
+            width: 0; height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 20px solid var(--neon-pink);
+            filter: drop-shadow(0 0 8px var(--neon-pink));
+        }
+
+        .nav-links { display: flex; gap: 30px; font-family: var(--font-display); font-size: 0.9rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* 2. ARCADE HERO SECTION */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 5% 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CSS Glow Orbs */
+        header::after {
+            content: '';
+            position: absolute;
+            top: 20%; right: 10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255, 42, 109, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: 10%; left: 10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(5, 217, 232, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(50px);
+        }
+
+        .hero-content { max-width: 800px; position: relative; z-index: 10; }
+
+        .sys-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 10px rgba(5, 217, 232, 0.2) inset;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #FFF;
+        }
+
+        .glitch-text {
+            color: var(--neon-pink);
+            text-shadow: 2px 2px 0px rgba(5, 217, 232, 0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn-neon {
+            display: inline-block;
+            background: transparent;
+            color: var(--neon-pink);
+            border: 2px solid var(--neon-pink);
+            padding: 15px 35px;
+            font-family: var(--font-display);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.2);
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 25px rgba(255, 42, 109, 0.6);
+        }
+
+        /* 3. RECREATION DIVISIONS */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: #FFF;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            border-left: 5px solid var(--neon-cyan);
+            padding-left: 20px;
+            text-shadow: 0 0 10px rgba(5, 217, 232, 0.3);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cyber-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(5, 217, 232, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--neon-pink);
+            margin-bottom: 20px;
+        }
+
+        .cyber-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #FFF;
+        }
+
+        /* 4. COMPANION APP (CRITICAL FOR GOOGLE PLAY CONSOLE) */
+        .app-showcase {
+            background: linear-gradient(45deg, #0B0A10 0%, #1A1325 100%);
+            border: 1px solid rgba(255, 42, 109, 0.3);
+            border-radius: 12px;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 60px 0;
+            box-shadow: 0 0 40px rgba(255, 42, 109, 0.1);
+        }
+
+        .app-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .app-features li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-features li::before {
+            content: '>>';
+            font-family: var(--font-display);
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        /* Terminal Phone Mockup */
+        .terminal-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: #050505;
+            border: 4px solid #222;
+            border-radius: 30px;
+            padding: 15px;
+            box-shadow: 0 0 30px rgba(5, 217, 232, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen {
+            flex: 1;
+            border: 1px solid #333;
+            border-radius: 15px;
+            background: #0A0A0A;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen-header {
+            text-align: center;
+            font-family: var(--font-display);
+            color: var(--neon-pink);
+            border-bottom: 1px dashed var(--neon-pink);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ui-element {
+            background: rgba(5, 217, 232, 0.05);
+            border: 1px solid rgba(5, 217, 232, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+        }
+
+        .ui-element span { color: var(--neon-cyan); display: block; font-size: 1.2rem; margin-top: 5px; }
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--neon-cyan);
+            color: #000;
+            text-align: center;
+            padding: 15px;
+            font-family: var(--font-display);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* 5. DATABASE REGISTRY (STRICT D&B MATCH) */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+        }
+
+        .database-panel {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            color: #FFF;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #FFF;
+            padding: 15px;
+            font-family: var(--font-sans);
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+        }
+
+        /* 6. FOOTER */
+        footer {
+            background: #050408;
+            border-top: 1px solid rgba(5, 217, 232, 0.2);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--neon-pink);
+            font-family: var(--font-display);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--neon-cyan); }
+
+        .copyright {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: #4A4A5A;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 992px) {
+            .app-showcase, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-symbol"></div>
+            TOTEM GAMES
+        </div>
+        <div class="nav-links">
+            <a href="#about">SYSTEM_INFO</a>
+            <a href="#amusement">AMUSEMENT_CENTERS</a>
+            <a href="#app">COMPANION_APP</a>
+            <a href="#contact">COMM_LINK</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <div class="sys-badge">Arts, Entertainment & Recreation</div>
+            <h1>Next-Gen <span class="glitch-text">Amusement</span> Infrastructure.</h1>
+            <p>TOTEM GAMES SP Z O O operates cutting-edge physical arcade venues and recreation centers in Poland, bridging tactile entertainment with digital gamification.</p>
+            <a href="#app" class="btn-neon">Initialize App Portal</a>
+        </div>
+    </header>
+
+    <section id="amusement" class="section">
+        <h2 class="section-header">ENTERTAINMENT_SECTORS</h2>
+        <div class="grid-cards">
+            <div class="cyber-card">
+                <div class="card-icon">[ AR_VR ]</div>
+                <h3>Immersive Arenas</h3>
+                <p>Operating high-tech amusement centers featuring virtual reality arenas, competitive gaming stations, and interactive physical escape rooms.</p>
+            </div>
+            <div class="cyber-card" style="border-top: 2px solid var(--neon-pink);">
+                <div class="card-icon">[ ARCADE ]</div>
+                <h3>Arcade & Recreation</h3>
+                <p>Managing modern arcade venues categorized strictly under the Amusement, Gambling, and Recreation Industries, providing safe and engaging spectator sports and games.</p>
+            </div>
+            <div class="cyber-card">
+                <div class="card-icon">[ B2C ]</div>
+                <h3>Public Entertainment</h3>
+                <p>Licensed providers of Arts, Entertainment, and Recreation services, cultivating local community engagement through interactive location-based events.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-showcase">
+            <div>
+                <div class="sys-badge" style="color: var(--neon-pink); border-color: var(--neon-pink);">Google Play Publisher</div>
+                <h2 style="font-family: var(--font-display); font-size: 3rem; color: #FFF; margin-bottom: 20px;">Totem Arcade Pass</h2>
+                <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 20px;">
+                    To elevate the customer experience within our physical recreation venues, <strong>TOTEM GAMES SP Z O O develops and publishes the official Totem Arcade Pass application.</strong>
+                </p>
+                <p style="color: var(--text-dim); font-size: 1.1rem;">
+                    The app serves as a digital wallet and booking terminal. Visitors use it to reserve VR sessions, load digital tokens for arcade machines, and unlock location-based AR achievements inside our Polish centers.
+                </p>
+                
+                <ul class="app-features">
+                    <li>Digital Arcade Wallet: Load and spend 'Totem Coins'.</li>
+                    <li>Session Booking: Reserve escape rooms and VR arenas.</li>
+                    <li>Live Leaderboards: Track your high scores across venues.</li>
+                    <li>AR Scavenger Hunts: Unlock prizes physically in-store.</li>
+                </ul>
+            </div>
+            
+            <div class="terminal-phone">
+                <div class="phone-screen">
+                    <div class="screen-header">TOTEM // OS v2.4</div>
+                    
+                    <div class="ui-element">
+                        PLAYER ID: #8894_NEXUS
+                        <span>LEVEL 42</span>
+                    </div>
+
+                    <div class="ui-element" style="border-color: var(--neon-pink); background: rgba(255, 42, 109, 0.05);">
+                        TOTEM COINS BALANCE
+                        <span style="color: var(--neon-pink);">4,500 TC</span>
+                    </div>
+
+                    <div class="ui-element">
+                        ACTIVE BOOKING
+                        <span style="font-size: 0.9rem; color: #FFF;">Cyber-VR Arena (19:00)</span>
+                    </div>
+
+                    <div class="ui-btn">SCAN TERMINAL QR</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-header">DATABASE_REGISTRY</h2>
+        <div class="registry-grid">
+            
+            <div class="database-panel">
+                <h3 style="font-family: var(--font-display); color: #FFF; margin-bottom: 30px;">// ENTITY_VERIFICATION</h3>
+                
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">TOTEM GAMES SP Z O O</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Varkholiak Andrii</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification</span>
+                    <span class="data-value" style="font-size: 0.95rem; color: var(--text-dim);">
+                        Other Amusement and Recreation Industries<br>
+                        Amusement, Gambling, and Recreation Industries<br>
+                        Arts, Entertainment, and Recreation<br>
+                        Amusement and recreation, nec
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        Poznań Poznań, wielkopolskie<br>
+                        Poland
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Support Comms Link</span>
+                    <span class="data-value" style="color: var(--neon-pink);">info@totemgames.cloud</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: #FFF; margin-bottom: 20px;">INITIATE_CONTACT</h3>
+                <p style="color: var(--text-dim); margin-bottom: 30px;">Submit inquiries regarding venue franchising, event booking, or technical support for the Totem Arcade App.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="PLAYER_NAME / CORP_ID" required>
+                    <input type="email" placeholder="SECURE_EMAIL" required>
+                    <textarea placeholder="DEFINE_QUERY..." rows="4" required></textarea>
+                    <button type="submit" class="btn-neon" style="width: 100%; border: none;">TRANSMIT</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-symbol"></div>
+                    TOTEM GAMES
+                </div>
+                <p style="color: var(--text-dim); font-size: 0.9rem; max-width: 300px;">Redefining physical recreation and arcade entertainment through digital integration in Poland.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>APP_POLICIES</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Profile</a></li>
+                    <li><a href="#">Report App Malfunction</a></li>
+                    <li><a href="#" style="color: #FFF; text-decoration: underline;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Camera/QR Permissions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>LEGAL_SYS</h4>
+                <ul>
+                    <li><a href="#">Amusement Center Rules</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Totem Coin Terms</a></li>
+                    <li><a href="#">Cookie Protocol</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 TOTEM GAMES SP Z O O. Registered in Poland. System Online.
+        </div>
+    </footer>
+
+</body>
+</html>
